@@ -2,7 +2,7 @@
 
 ## 题面（可直接粘贴）
 
-拉普拉斯金字塔融合（差分残差 + 精确重建 + 掩膜混合）。要点：build(gray, levels) 接收行列嵌套的浮点灰度图，返回 levels+1 层金字塔，第 i 层是第 i 个高斯层与上一层最近邻上采样之差，最后一层保留最低频；reconstruct(pyr) 自顶向下累加残差还原原图；blend(a, b, mask) 按 mask 逐像素做线性插值。约束：重建结果必须与原始图像逐像素一致，误差 ≤1e-9；下采样必须用 2×2 盒均值且每层尺寸严格减半，levels 必须是正整数，尺寸不能被 2 的 levels 次幂整除或相邻层不是两倍关系都必须报错；mask 每个像素必须在 [0,1] 内，越界必须报错；边界必须逐条覆盖：levels 为 1、全 0 掩膜、全 1 掩膜、空图、非矩形图；非法层数与非法尺寸可区分报错。 工作目录为仓库内的 q25_pyramid/。 验收：cd q25_pyramid && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+拉普拉斯金字塔（逐位重建 + DC 守恒 + 掩膜）。build(gray,levels) 返回 levels+1 层，第 i 层是高斯层减下层最近邻上采样，末层最低频；reconstruct(pyr) 自顶向下累加；blend 按 mask 线性插值。约束：下采样 2×2 均值、上采样最近邻复制；重建与原始逐位相等，各层均值加顶层均值等于原图均值（≤1e-12）；常数图残差恰 0.0、顶层等于该常数；levels 非整数 TypeError、非正或不整除 2^levels ValueError；掩膜越界 ValueError、尺寸不一致或相邻层非两倍 IndexError、像素非数值 TypeError。 工作目录为仓库内的 q25_pyramid/。 验收：cd q25_pyramid && python -m pytest tests -q。 实现只允许使用 Python 标准库。
 
 ## 运行方式
 

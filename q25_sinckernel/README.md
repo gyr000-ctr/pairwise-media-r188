@@ -2,7 +2,7 @@
 
 ## 题面（可直接粘贴）
 
-Kaiser 窗 sinc 重采样核（归一化 + 取样 + 增益）。抽头取 cutoff·sinc(cutoff·t)·w(t)，t 为相对核中心的偏移，sinc(x)=sin(pi·x)/(pi·x)，w(t) 为对称 Kaiser 窗 I0(beta·sqrt(1-(t/half)^2))/I0(beta)，系数表除以总和。输出长度按 floor(n·ratio+0.5) 取整，每个输出点在分数位置取样并逐点重新归一化权重，越界下标钳到 [0,n-1]。约束：系数表长度等于 taps 且关于中心逐位对称，与解析式误差 ≤1e-9；常数输入必须原样输出（≤1e-9），ratio 为 1 时逐样本恒等（≤1e-9）；gain_at 在合法比例上恒为 1±1e-9；边界必须逐条覆盖：taps 为 1、空样本、ratio 恰为 1、冲激峰值、beta 为 0；非法抽头数与非法比例可区分报错。 工作目录为仓库内的 q25_sinckernel/。 验收：cd q25_sinckernel && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+Kaiser 窗 sinc 重采样（回文核 + 增益 + 保真）。抽头 cutoff·sinc(cutoff·t)·I0(beta·√(1-(t/half)²))/I0(beta)，归一；resample 长度为 floor(n·ratio+0.5)、分数取样、逐点归一。约束：33 抽头、beta 8.6、逐位回文；gain_at(r)=fsum(kernel(min(1,r),33,8.6))；常数输出恰 1.0，ratio 为 1 原样返回；taps 非整数 TypeError、取值错 ValueError、samples 非序列 TypeError；比例或样本非法 ValueError。 工作目录为仓库内的 q25_sinckernel/。 验收：cd q25_sinckernel && python -m pytest tests -q。 实现只允许使用 Python 标准库。
 
 ## 运行方式
 

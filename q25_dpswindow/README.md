@@ -2,7 +2,7 @@
 
 ## 题面（可直接粘贴）
 
-战斗日志滑窗 DPS 统计（时间单调 + 左开右闭窗口 + 峰值）。要点：DpsWindow(window) 按时间追加 (t, dmg) 事件，dps(t) 返回区间 (t-window, t] 内伤害之和除以 window，peak() 返回全部已记录时刻里 dps 的最大值，reset() 清空历史。约束：追加的时间必须单调不减，回退必须报错；伤害必须非负，同一时刻允许多次追加并累加；window 必须是正的有限数且查询必须没有副作用，任意非负时刻的查询结果都必须可重现且与逐条求和一致（误差 ≤1e-9）；边界必须逐条覆盖：空历史、t 恰好等于窗口左端、窗口完全滑出、单点与多点、reset 后重新使用；非法 window 与非法伤害可区分报错。 工作目录为仓库内的 q25_dpswindow/。 验收：cd q25_dpswindow && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+战斗日志滑窗 DPS（fsum 逐位 + 左开右闭 + 峰值对齐）。DpsWindow(window) 追加 (t,dmg)，dps(t) 为 (t-window,t] 内伤害和÷window，peak() 为各事件时刻 dps 的最大值，reset() 清空。约束：dps 恰等于 fsum(窗口内伤害)/window，不得改写为乘法；peak 与各事件时刻 dps 的最大值逐位相等且查询无副作用；时间递增、伤害非负、同刻可累加；非数值抛 TypeError，window 非正或非有限、伤害为负或非有限抛 ValueError；时间回退抛 IndexError，reset 后可接受更早时间。 工作目录为仓库内的 q25_dpswindow/。 验收：cd q25_dpswindow && python -m pytest tests -q。 实现只允许使用 Python 标准库。
 
 ## 运行方式
 
