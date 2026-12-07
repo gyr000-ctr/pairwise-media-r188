@@ -1,31 +1,16 @@
-"""分段 LUT 色调映射与二分反查（初始未实现，仅标准库）。"""
+"""参数化 ACES 曲线族与牛顿反解（初始未实现，仅标准库）。"""
 
 
-def reinhard(x):
-    """Reinhard 曲线"""
+def aces(x, white=1.0):
+    """参数化 ACES 曲线族"""
     raise NotImplementedError
 
 
-def aces(x):
-    """ACES 近似曲线"""
+def invert_aces(y, white=1.0):
+    """牛顿迭代反解"""
     raise NotImplementedError
 
 
-def build_lut(segments):
-    """等距分段 LUT"""
-    raise NotImplementedError
-
-
-def invert_reinhard(y, lut):
-    """在 LUT 上二分反查"""
-    raise NotImplementedError
-
-
-def probes():
-    """上一次二分的比较次数"""
-    raise NotImplementedError
-
-
-def clip01(v):
-    """钳到 [0, 1]"""
+def iterations():
+    """最近一次求解的迭代步数"""
     raise NotImplementedError

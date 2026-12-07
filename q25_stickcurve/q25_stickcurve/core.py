@@ -1,26 +1,21 @@
-"""手柄摇杆响应曲线（初始未实现，仅标准库）。"""
+"""摇杆双死区迟滞映射（初始未实现，仅标准库）。"""
 
 
-def apply(x, y, deadzone, curve):
-    """死区与幂曲线映射"""
+def apply(x, y, cfg):
+    """双死区迟滞映射"""
     raise NotImplementedError
 
 
-def magnitude(x, y):
-    """摇杆幅值"""
-    raise NotImplementedError
-
-
-def invert(x, y, deadzone, curve):
-    """输出反解回输入"""
-    raise NotImplementedError
-
-
-def slope_table(deadzone, curve):
-    """256 格预计算斜率表"""
+def slope_table(curve):
+    """256 格幂曲线量化表"""
     raise NotImplementedError
 
 
 def precomputes():
     """累计建表次数"""
+    raise NotImplementedError
+
+
+def toggles():
+    """累计零↔非零跃迁次数"""
     raise NotImplementedError

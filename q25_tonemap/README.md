@@ -2,7 +2,7 @@
 
 ## 题面（可直接粘贴）
 
-分段 LUT 色调映射与二分反查。Reinhard 取 x/(1+x)，ACES 取 (x·(2.51·x+0.03))/(x·(2.43·x+0.59)+0.14) 后钳到 [0,1]；build_lut 在 [0,64] 上等距取点，存 (映射值, 输入) 对；invert_reinhard 只许在 LUT 的映射值列上二分，再在命中分段内线性插值。约束：正解必须与上述解析式逐位相等，不得改写运算顺序；映射值严格递增；反查与解析反解 y/(1-y) 误差 ≤2e-3，端点 y=0 与 LUT 末端取到精确值；probes() 记本次二分的比较次数，不超过 log2(LUT 长度)+1；3 万次反查须在 400 ms 内（逐次线性扫描必然超时）；非数值抛 TypeError，负值、非有限值、超出 LUT 覆盖的 y 抛 ValueError。 工作目录为仓库内的 q25_tonemap/。 验收：cd q25_tonemap && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+参数化 ACES 曲线族与牛顿反解（曲线族端点 + 牛顿迭代 + 收敛判据）。约束：aces(x, white=1.0) 取 ACES 有理式除以其在 1 处的值再乘白点，不钳位、严格单调、f(0)=0 且 f(1)=white，white∈(0,1] 缺省 1；invert_aces(y, white=1.0) 必须牛顿迭代解 f(x)=y，不得解析求根或建 LUT，至多 64 步、输出残差 ≤1e-12，y=0 与 y=white 精确返回 0 与 1；iterations() 返回最近一次求解步数，每次更新且 1≤步数≤64；正解逐位等于有理式除以其 1 处值再乘 white，不得改运算顺序；y 逼近 1 且白点使 1 接近渐近值时须稳定收敛不溢出；y 超可解范围、负值或非有限值抛 ValueError，非数值抛 TypeError，白点越界抛 ValueError；两万次反解须在 400 ms 内。 工作目录为仓库内的 q25_tonemap/。 验收：cd q25_tonemap && python -m pytest tests -q。 实现只允许使用 Python 标准库。
 
 ## 运行方式
 
