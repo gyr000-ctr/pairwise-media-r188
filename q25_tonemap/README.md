@@ -2,7 +2,7 @@
 
 ## 题面（可直接粘贴）
 
-色调映射与反解（逐位解析式 + 端点闭合 + 严格单调）。Reinhard 取 x/(1+x)，ACES 取 (x·(2.51·x+0.03))/(x·(2.43·x+0.59)+0.14) 后钳到 [0,1]；反解取 y/(1-y)，clip01 把实数钳到 [0,1]。约束：正解必须与上述解析式逐位相等，不得改写运算顺序；反解在 y=1-2^-52 处与正解逐位闭合，且反解不得溢出；Reinhard 严格递增、严格小于 1，ACES 严格递增并只在端点钳位；非数值抛 TypeError，负值与一切非有限值抛 ValueError；反解定义域是 [0,1)，y≥1 一律抛 ValueError。 工作目录为仓库内的 q25_tonemap/。 验收：cd q25_tonemap && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+分段 LUT 色调映射与二分反查。Reinhard 取 x/(1+x)，ACES 取 (x·(2.51·x+0.03))/(x·(2.43·x+0.59)+0.14) 后钳到 [0,1]；build_lut 在 [0,64] 上等距取点，存 (映射值, 输入) 对；invert_reinhard 只许在 LUT 的映射值列上二分，再在命中分段内线性插值。约束：正解必须与上述解析式逐位相等，不得改写运算顺序；映射值严格递增；反查与解析反解 y/(1-y) 误差 ≤2e-3，端点 y=0 与 LUT 末端取到精确值；probes() 记本次二分的比较次数，不超过 log2(LUT 长度)+1；3 万次反查须在 400 ms 内（逐次线性扫描必然超时）；非数值抛 TypeError，负值、非有限值、超出 LUT 覆盖的 y 抛 ValueError。 工作目录为仓库内的 q25_tonemap/。 验收：cd q25_tonemap && python -m pytest tests -q。 实现只允许使用 Python 标准库。
 
 ## 运行方式
 

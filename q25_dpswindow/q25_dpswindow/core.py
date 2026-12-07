@@ -20,6 +20,10 @@ class DpsWindow:
         """历史峰值 DPS"""
         raise NotImplementedError
 
+    def rescans(self):
+        """累计整表重扫次数"""
+        raise NotImplementedError
+
     def reset(self):
         """清空历史"""
         raise NotImplementedError

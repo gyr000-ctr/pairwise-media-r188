@@ -1,3 +1,3 @@
-from .core import build, reconstruct, blend
+from .core import Pyramid, build, blend
 
-__all__ = ["build", "reconstruct", "blend"]
+__all__ = ["Pyramid", "build", "blend"]

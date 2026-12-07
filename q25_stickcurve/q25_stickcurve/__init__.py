@@ -1,3 +1,3 @@
-from .core import apply, magnitude, invert
+from .core import apply, magnitude, invert, slope_table, precomputes
 
-__all__ = ["apply", "magnitude", "invert"]
+__all__ = ["apply", "magnitude", "invert", "slope_table", "precomputes"]

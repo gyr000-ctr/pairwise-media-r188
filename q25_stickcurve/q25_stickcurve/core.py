@@ -2,7 +2,7 @@
 
 
 def apply(x, y, deadzone, curve):
-    """死区与曲线映射"""
+    """死区与幂曲线映射"""
     raise NotImplementedError
 
 
@@ -13,4 +13,14 @@ def magnitude(x, y):
 
 def invert(x, y, deadzone, curve):
     """输出反解回输入"""
+    raise NotImplementedError
+
+
+def slope_table(deadzone, curve):
+    """256 格预计算斜率表"""
+    raise NotImplementedError
+
+
+def precomputes():
+    """累计建表次数"""
     raise NotImplementedError
